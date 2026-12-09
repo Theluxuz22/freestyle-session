@@ -236,13 +236,12 @@ h2 span {
 .project-card:hover {
     border-color: var(--accent);
     transform: translateY(-5px);
-}
 
 .video-container {
     position: relative;
     width: 100%;
-    aspect-ratio: 9 / 16;
-    max-height: 650px;
+    aspect-ratio: 16 / 9;
+    max-height: none;
     overflow: hidden;
     background: #000;
 }
@@ -254,6 +253,7 @@ h2 span {
     height: 100%;
     border: 0;
 }
+
 
 .project-info {
     padding: 25px;
