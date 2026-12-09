@@ -1,7 +1,8 @@
 
-/* =========================
-   GENERAL
-========================= */
+/* =====================================
+   FREESTYLE SESSION
+   MAIN STYLESHEET
+===================================== */
 
 :root {
     --background: #080808;
@@ -12,6 +13,9 @@
     --border: rgba(255,255,255,0.10);
 }
 
+
+/* RESET */
+
 * {
     margin: 0;
     padding: 0;
@@ -20,7 +24,7 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 90px;
+    scroll-padding-top: 100px;
 }
 
 body {
@@ -35,34 +39,39 @@ a {
     color: inherit;
 }
 
-section {
-    width: 100%;
+img {
+    max-width: 100%;
+    display: block;
 }
 
 
-/* =========================
+/* =====================================
    HEADER
-========================= */
+===================================== */
 
 .header {
     width: 100%;
     height: 85px;
     padding: 0 8%;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     position: absolute;
     top: 0;
     left: 0;
+
     z-index: 10;
+
     border-bottom: 1px solid rgba(255,255,255,0.08);
-    background: rgba(8,8,8,0.75);
+
+    background: rgba(8,8,8,0.85);
     backdrop-filter: blur(12px);
 }
 
 .logo img {
     width: 145px;
-    display: block;
     object-fit: contain;
     filter: drop-shadow(0 0 8px rgba(0,200,255,0.25));
 }
@@ -78,7 +87,7 @@ section {
     font-weight: 700;
     letter-spacing: 1.5px;
     color: #bdbdbd;
-    transition: 0.3s;
+    transition: color 0.3s ease;
 }
 
 .navigation a:hover {
@@ -90,24 +99,32 @@ section {
 }
 
 
-/* =========================
+/* =====================================
    HERO
-========================= */
+===================================== */
 
 .hero {
     min-height: 100vh;
     padding: 180px 10% 45px;
+
     display: flex;
     flex-direction: column;
     justify-content: center;
+
     position: relative;
+
     background:
         radial-gradient(
             ellipse at 75% 45%,
             rgba(0,200,255,0.09),
             transparent 40%
         ),
-        linear-gradient(120deg, #080808, #101010 65%, #080808);
+        linear-gradient(
+            120deg,
+            #080808,
+            #101010 65%,
+            #080808
+        );
 }
 
 .hero-content {
@@ -147,13 +164,17 @@ h2 span {
     display: inline-flex;
     align-items: center;
     gap: 25px;
+
     margin-top: 38px;
     padding: 17px 25px;
+
     border: 1px solid var(--accent);
     color: var(--accent);
+
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 1.5px;
+
     transition: 0.3s;
 }
 
@@ -172,19 +193,22 @@ h2 span {
     bottom: 35px;
     left: 10%;
     right: 10%;
+
     display: flex;
     justify-content: space-between;
+
     color: #686868;
     font-size: 9px;
     letter-spacing: 2px;
 }
 
 
-/* =========================
+/* =====================================
    GENERAL SECTIONS
-========================= */
+===================================== */
 
 .section {
+    width: 100%;
     padding: 120px 10%;
 }
 
@@ -212,9 +236,9 @@ h2 span {
 }
 
 
-/* =========================
+/* =====================================
    PROJECTS
-========================= */
+===================================== */
 
 .projects {
     background: #0c0c0c;
@@ -224,24 +248,32 @@ h2 span {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 30px;
+    align-items: start;
 }
 
 .project-card {
+    min-width: 0;
     background: var(--surface);
     border: 1px solid var(--border);
     overflow: hidden;
-    transition: 0.3s;
+    transition: border-color 0.3s ease, transform 0.3s ease;
 }
 
 .project-card:hover {
     border-color: var(--accent);
     transform: translateY(-5px);
+}
+
+
+/* YOUTUBE VIDEO PLAYER */
 
 .video-container {
     position: relative;
     width: 100%;
+
+    /* Horizontal YouTube format */
     aspect-ratio: 16 / 9;
-    max-height: none;
+
     overflow: hidden;
     background: #000;
 }
@@ -249,17 +281,24 @@ h2 span {
 .video-container iframe {
     position: absolute;
     inset: 0;
+
     width: 100%;
     height: 100%;
+
+    display: block;
     border: 0;
 }
 
 
+/* PROJECT INFORMATION */
+
 .project-info {
     padding: 25px;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 15px;
 }
 
 .project-number {
@@ -287,9 +326,9 @@ h2 span {
 }
 
 
-/* =========================
+/* =====================================
    ABOUT
-========================= */
+===================================== */
 
 .about {
     display: grid;
@@ -317,9 +356,9 @@ h2 span {
 }
 
 
-/* =========================
+/* =====================================
    SERVICES
-========================= */
+===================================== */
 
 .services {
     background: #0c0c0c;
@@ -334,9 +373,11 @@ h2 span {
 .service-card {
     padding: 35px 28px;
     min-height: 230px;
+
     background: #111;
     border: 1px solid var(--border);
-    transition: 0.3s;
+
+    transition: 0.3s ease;
 }
 
 .service-card:hover {
@@ -364,12 +405,13 @@ h2 span {
 }
 
 
-/* =========================
+/* =====================================
    CONTACT
-========================= */
+===================================== */
 
 .contact {
     text-align: center;
+
     background:
         radial-gradient(
             ellipse at center,
@@ -393,25 +435,26 @@ h2 span {
 }
 
 
-/* =========================
+/* =====================================
    FOOTER
-========================= */
+===================================== */
 
 .footer {
     min-height: 150px;
     padding: 35px 10%;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 20px;
     flex-wrap: wrap;
+
     border-top: 1px solid var(--border);
     background: #050505;
 }
 
 .footer-logo img {
     width: 110px;
-    display: block;
 }
 
 .footer p,
@@ -422,9 +465,9 @@ h2 span {
 }
 
 
-/* =========================
-   RESPONSIVE
-========================= */
+/* =====================================
+   TABLETS
+===================================== */
 
 @media (max-width: 900px) {
 
@@ -449,10 +492,15 @@ h2 span {
     }
 
     .services-grid {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, 1fr);
     }
 
 }
+
+
+/* =====================================
+   MOBILE
+===================================== */
 
 @media (max-width: 600px) {
 
@@ -460,6 +508,7 @@ h2 span {
         height: auto;
         min-height: 75px;
         padding: 15px 5%;
+
         flex-direction: column;
         gap: 18px;
     }
@@ -511,8 +560,10 @@ h2 span {
         grid-template-columns: 1fr;
     }
 
+    /* Both videos remain horizontal on mobile */
     .video-container {
-        max-height: 600px;
+        aspect-ratio: 16 / 9;
+        max-height: none;
     }
 
     .about {
