@@ -1,7 +1,7 @@
 
 /* =====================================
    FREESTYLE SESSION
-   MAIN STYLESHEET
+   DEFINITIVE STYLESHEET
 ===================================== */
 
 :root {
@@ -13,8 +13,9 @@
     --border: rgba(255,255,255,0.10);
 }
 
-
-/* RESET */
+/* =====================================
+   RESET
+===================================== */
 
 * {
     margin: 0;
@@ -61,7 +62,6 @@ img {
     position: absolute;
     top: 0;
     left: 0;
-
     z-index: 10;
 
     border-bottom: 1px solid rgba(255,255,255,0.08);
@@ -256,7 +256,10 @@ h2 span {
     background: var(--surface);
     border: 1px solid var(--border);
     overflow: hidden;
-    transition: border-color 0.3s ease, transform 0.3s ease;
+
+    transition:
+        border-color 0.3s ease,
+        transform 0.3s ease;
 }
 
 .project-card:hover {
@@ -265,32 +268,42 @@ h2 span {
 }
 
 
-/* YOUTUBE VIDEO PLAYER */
+/* =====================================
+   YOUTUBE PLAYER - HORIZONTAL 16:9
+===================================== */
 
 .video-container {
     position: relative;
-    width: 100%;
+    display: block;
 
-    /* Horizontal YouTube format */
+    width: 100%;
+    height: auto;
+
+    /* Traditional YouTube landscape format */
     aspect-ratio: 16 / 9;
 
+    max-height: none;
     overflow: hidden;
     background: #000;
 }
 
 .video-container iframe {
     position: absolute;
-    inset: 0;
+
+    top: 0;
+    left: 0;
 
     width: 100%;
     height: 100%;
 
     display: block;
-    border: 0;
+    border: none;
 }
 
 
-/* PROJECT INFORMATION */
+/* =====================================
+   PROJECT INFORMATION
+===================================== */
 
 .project-info {
     padding: 25px;
@@ -560,10 +573,17 @@ h2 span {
         grid-template-columns: 1fr;
     }
 
-    /* Both videos remain horizontal on mobile */
+    /* IMPORTANT: keep landscape format on mobile */
     .video-container {
+        width: 100%;
         aspect-ratio: 16 / 9;
+        height: auto;
         max-height: none;
+    }
+
+    .video-container iframe {
+        width: 100%;
+        height: 100%;
     }
 
     .about {
